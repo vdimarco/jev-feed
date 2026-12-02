@@ -1,11 +1,24 @@
 article[data-jev-folded] {
   box-sizing: border-box;
   width: 100%;
-  background-color: #E551BA !important;
+  flex-wrap: wrap !important;
 }
-article[data-jev-folded] > :not(.jev-row) { display:none !important }
+/* Folded posts hide their content, and hovering the row peeks at it so the reader can judge it. */
+article[data-jev-folded]:not([data-jev-peek]) > :not(.jev-row) { display:none !important }
+/* A pink frame and tint mark exactly which post is being previewed. */
+article[data-jev-peek] {
+  outline: 3px solid #E551BA;
+  outline-offset: -3px;
+  background-color: rgba(229, 81, 186, .08) !important;
+}
+article[data-jev-peek] .jev-note::after { content: ' · previewing the hidden post below'; font-weight: 400; }
+.jev-row { flex-wrap: wrap; }
+.jev-note { flex: 1 1 14em; }
 .jev-row {
   display: flex;
+  flex: 0 0 100%;
+  order: -1;
+  background-color: #E551BA;
   box-sizing: border-box;
   width: 100%;
   align-items: center;
@@ -15,3 +28,19 @@ article[data-jev-folded] > :not(.jev-row) { display:none !important }
   font: 600 14px system-ui;
 }
 .jev-row button { font:inherit; color:inherit; cursor:pointer; background:transparent; border:1px solid currentColor; border-radius:1em; padding:.25em .8em; }
+/* Feedback strip under a visible post. The wrap keeps it on its own line whatever layout the post uses. */
+article[data-jev-bar] { flex-wrap: wrap !important; }
+.jev-bar {
+  display: flex;
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  width: 100%;
+  align-items: center;
+  gap: .6em;
+  padding: .2em 1em .6em;
+  color: #71767b;
+  font: 500 12px system-ui;
+}
+.jev-bar button { font:inherit; color:inherit; cursor:pointer; background:transparent; border:1px solid currentColor; border-radius:1em; padding:.15em .7em; }
+.jev-bar button:hover { color:#E551BA; }
+.jev-bar[data-state="show"], .jev-bar[data-state="hide"] { color:#E551BA; }

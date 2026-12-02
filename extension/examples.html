@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Jev Feed Filter · rules and feedback</title>
+<style>
+:root{color-scheme:light dark;--pink:#E551BA}
+body{max-width:44rem;margin:2.5rem auto;padding:0 1rem 4rem;font:15px/1.55 system-ui}
+h1{font-size:1.5rem;margin-bottom:.2rem}h2{font-size:1.1rem;margin:2.2rem 0 .4rem;border-bottom:2px solid var(--pink);padding-bottom:.2rem}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin:1.2rem 0 .3rem}
+p.lead,p.hint{opacity:.75;margin:.2rem 0 .8rem}
+.rule{padding:.6rem .8rem;border-left:3px solid var(--pink);background:#8881;margin:.3rem 0;white-space:pre-wrap}
+ul{list-style:none;padding:0;margin:0}
+li.example{display:flex;gap:.8rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid #8884}
+li.example span{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+li.reason{padding:.15rem 0}
+button{font:inherit;font-size:.8rem;cursor:pointer;background:transparent;color:inherit;border:1px solid currentColor;border-radius:1em;padding:.15em .8em}
+button:hover{color:var(--pink)}
+code{background:#8882;padding:.1em .3em;border-radius:.3em}
+#status{color:var(--pink);font-weight:600}
+</style>
+<h1>Jev Feed Filter</h1>
+<p class="lead">What the filter is told, and what it has learned from you. <span id="status"></span></p>
+
+<h2>Your feedback</h2>
+<p class="hint">Posts you marked with the buttons. Jev is told these outweigh the written rules. Newest 20 per side are kept.</p>
+<h3>More like this</h3><ul id="wanted"></ul>
+<h3>Less like this</h3><ul id="unwanted"></ul>
+
+<h2>The written rules</h2>
+<p class="hint">Sent to Jev with every post. To change them, edit <code>const question</code> in <code>server.mjs</code>, then restart the service.</p>
+<h3>Who you are</h3><div class="rule" id="who"></div>
+<h3>Show</h3><div class="rule" id="show"></div>
+<h3>Hide</h3><div class="rule" id="hide"></div>
+
+<h2>The reasons Jev can give</h2>
+<p class="hint">The "why" on each post is one of these. Edit <code>const reasons</code> in <code>server.mjs</code> to change them.</p>
+<h3>For showing</h3><ul id="showReasons"></ul>
+<h3>For hiding</h3><ul id="hideReasons"></ul>
+<script src="examples.js"></script></html>

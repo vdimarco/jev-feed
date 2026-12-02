@@ -3,3 +3,5 @@
 *.pem
 *.key
 .DS_Store
+feedback.json
+feedback.json.tmp
