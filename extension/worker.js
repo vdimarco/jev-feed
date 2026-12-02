@@ -24,18 +24,31 @@ async function sendFeedback(id, text, choice) {
     method: 'POST', signal: AbortSignal.timeout(5000), headers, body: JSON.stringify({text, choice})
   });
   if (!response.ok) throw Error('Service unavailable');
+  const change = await response.json();
   const stored = await chrome.storage.local.get(null);
   await chrome.storage.local.remove(Object.keys(stored).filter(key => key.startsWith('vote:')));
   if (choice !== 'none') await chrome.storage.local.set({[prefix + id]: {choice, reason: 'Your feedback', confidence: null}});
+  return change;
+}
+// Everything Jev is told: the written rules, the reader's picks and the exact text sent.
+async function getRules() {
+  const response = await fetch(service + '/examples', {method: 'POST', signal: AbortSignal.timeout(5000), headers, body: '{}'});
+  if (!response.ok) throw Error('Service unavailable');
+  return response.json();
 }
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   const sample = sender.url === chrome.runtime.getURL('sample.html');
   if (!sample && new URL(sender.url).origin !== 'https://x.com') return;
+  if (message.type === 'rules') {
+    getRules().then(reply, () => reply({unavailable: true}));
+    return true;
+  }
+  if (message.type === 'open') { chrome.tabs.create({url: chrome.runtime.getURL('examples.html')}); return; }
   if (!/^\d{1,24}$/.test(message.id) || typeof message.text !== 'string') return;
   const id = (sample ? 'sample:' : '') + message.id;
   const text = message.text.slice(0,6000);
   if (message.type === 'feedback' && ['show','hide','none'].includes(message.choice)) {
-    sendFeedback(id, text, message.choice).then(() => reply({ok: true}), () => reply({ok: false}));
+    sendFeedback(id, text, message.choice).then(change => reply({ok: true, change}), () => reply({ok: false}));
     return true;
   }
   if (message.type !== 'vote') return;

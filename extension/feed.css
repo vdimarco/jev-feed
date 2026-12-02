@@ -43,4 +43,45 @@ article[data-jev-bar] { flex-wrap: wrap !important; }
 }
 .jev-bar button { font:inherit; color:inherit; cursor:pointer; background:transparent; border:1px solid currentColor; border-radius:1em; padding:.15em .7em; }
 .jev-bar button:hover { color:#E551BA; }
+.jev-bar { flex-wrap: wrap; }
+/* Shown after "More/Less like this", before anything is saved: exactly what the pick adds. */
+.jev-preview {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em .6em;
+  margin: .3em 0;
+  padding: .6em .8em;
+  border-left: 3px solid #E551BA;
+  background: rgba(229, 81, 186, .12);
+  color: inherit;
+  font: 500 12px/1.45 system-ui;
+}
+.jev-row .jev-preview { background: rgba(0, 0, 0, .25); border-left-color: #fff; color: #fff; }
+.jev-preview > div { flex: 0 0 100%; }
+.jev-preview .jev-title { font-weight: 700; }
+.jev-preview .jev-added { font-weight: 400; font-style: italic; overflow-wrap: anywhere; }
+.jev-preview button { font:inherit; color:inherit; cursor:pointer; background:transparent; border:1px solid currentColor; border-radius:1em; padding:.15em .8em; }
+/* Floating button and the algorithm panel on X. */
+.jev-launcher {
+  position: fixed; right: 16px; bottom: 16px; z-index: 2147483000;
+  font: 600 13px system-ui; color: #fff; background: #E551BA; border: 0; border-radius: 2em; padding: .6em 1.1em;
+  cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+}
+.jev-panel {
+  position: fixed; right: 16px; bottom: 64px; z-index: 2147483000;
+  width: min(420px, calc(100vw - 32px)); max-height: 75vh; overflow: auto; box-sizing: border-box;
+  background: #16181c; color: #e7e9ea; border: 1px solid #E551BA; border-radius: 12px;
+  font: 13px/1.5 system-ui; box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
+}
+.jev-panel[hidden] { display: none; }
+.jev-panel-head { position: sticky; top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5em; padding: .7em .9em; background: #16181c; border-bottom: 1px solid #333; }
+.jev-panel-head strong { flex: 1 1 auto; }
+.jev-panel button { font: 12px system-ui; color: inherit; cursor: pointer; background: transparent; border: 1px solid currentColor; border-radius: 1em; padding: .15em .8em; }
+.jev-panel button:hover { color: #E551BA; }
+.jev-panel-body { padding: .2em .9em .9em; }
+.jev-section h4 { margin: 1em 0 .3em; font: 700 11px system-ui; letter-spacing: .06em; text-transform: uppercase; color: #E551BA; }
+.jev-block { padding: .5em .7em; border-left: 3px solid #E551BA; background: rgba(255, 255, 255, .05); white-space: pre-wrap; overflow-wrap: anywhere; }
+.jev-pick { margin: .2em 0; }
 .jev-bar[data-state="show"], .jev-bar[data-state="hide"] { color:#E551BA; }

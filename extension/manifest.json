@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Jev Feed Filter",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Collapse clickbait in the For You timeline.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtVugXCmVijC4L+n5aV6wU16U7ottLsRUb1ZkMpzmJCugnjSH42/erRLhukTts40Rgv4wSLo32tSzkkHGv1RfVcrA3XsSKa7dPUy4UE2Ko3rvubWm0azvCUaHRLAk0kagq0w+mDMUyoOhikrRZHgaaPEm9edahBFjzNneVDdybiuYVR4sGms6ioZd4ckk62Qv/ob8j0EcVECF/QJFo6cIeRJp2eVFv63IxVjwfplMe5S9iRpVBIOyBiV/OHg01zj9cAePcP17fyx5y4KeXu+p2iAv3jsQAzFGmmKgvkPcUrPVY8pkFg684vnL++PM+h5xpctDamX/3/kl8gHdVQTaBwIDAQAB",
   "permissions": [

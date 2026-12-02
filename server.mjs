@@ -56,6 +56,7 @@ function saveFeedback() {
 // The choice 'none' removes a post's label. Keeps the newest 20 examples per side.
 function setFeedback(text, choice) {
   text = text.trim().slice(0, 500);
+  const before = feedback;
   feedback = feedback.filter(entry => entry.text !== text);
   if (choice !== 'none') feedback.push({ text, choice, at: new Date().toISOString() });
   for (const side of ['show', 'hide']) {
@@ -63,6 +64,15 @@ function setFeedback(text, choice) {
     feedback = feedback.filter(entry => !extra.includes(entry));
   }
   saveFeedback();
+  // Report what this pick changed, so the reader can see it: the example added and any pushed out by the limit.
+  const count = side => feedback.filter(entry => entry.choice === side).length;
+  return {
+    examples: feedback.length,
+    counts: { show: count('show'), hide: count('hide') },
+    limit: 20,
+    entry: choice === 'none' ? null : { text, choice },
+    dropped: before.filter(entry => entry.text !== text && !feedback.includes(entry)).map(entry => ({ text: entry.text, choice: entry.choice }))
+  };
 }
 function instructions() {
   if (!feedback.length) return question.instructions;
@@ -109,7 +119,7 @@ const server = http.createServer(async (req, res) => {
   active++;
   try {
     if (route === 'DELETE /feedback') { feedback = []; saveFeedback(); return send(200, { examples: 0 }); }
-    if (route === 'POST /examples') return send(200, { feedback, rules: question, reasons });
+    if (route === 'POST /examples') return send(200, { feedback, rules: question, reasons, prompt: instructions(), limit: 20 });
     const chunks = [];
     let size = 0;
     for await (const chunk of req) {
@@ -121,8 +131,7 @@ const server = http.createServer(async (req, res) => {
     try { body = JSON.parse(Buffer.concat(chunks)); } catch { return send(400, {}); }
     if (route === 'POST /feedback') {
       if (typeof body?.text !== 'string' || !body.text.trim() || body.text.length > 6000 || !['show', 'hide', 'none'].includes(body.choice)) return send(400, {});
-      setFeedback(body.text, body.choice);
-      return send(200, { examples: feedback.length });
+      return send(200, setFeedback(body.text, body.choice));
     }
     if (typeof body !== 'string' || !body.trim() || body.length > 6000) return send(400, {});
     send(200, await classify(body));
